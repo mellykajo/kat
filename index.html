@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Kathryn 🩷</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  min-height: 100vh;
+  background: #fdf0f8;
+  font-family: 'Nunito', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  background-image:
+    radial-gradient(circle at 10% 20%, #ffd6ec44 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, #d6efffaa 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, #ffefd644 0%, transparent 60%);
+}
+
+.card {
+  background: rgba(255,255,255,.85);
+  backdrop-filter: blur(10px);
+  border-radius: 32px;
+  border: 2px solid #ffd6ec;
+  max-width: 400px;
+  width: 100%;
+  padding: 2.4rem 2rem 2rem;
+  text-align: center;
+  box-shadow: 0 12px 50px rgba(255,150,200,.15), 0 2px 8px rgba(255,200,230,.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.blob { position:absolute; border-radius:50%; pointer-events:none; filter:blur(30px); opacity:.35; }
+.b1 { width:120px;height:120px;background:#ffc8e8;top:-40px;left:-40px; }
+.b2 { width:100px;height:100px;background:#c8e8ff;bottom:-30px;right:-30px; }
+.b3 { width:80px;height:80px;background:#ffefc8;top:40%;right:-20px; }
+
+.flowers { font-size:1.2rem;letter-spacing:.4rem;margin-bottom:1rem;display:block; }
+
+.from-tag {
+  display: inline-block;
+  background: #fff0f9;
+  border: 1.5px solid #ffb8d9;
+  border-radius: 50px;
+  font-size: .72rem;
+  font-weight: 700;
+  color: #e87baf;
+  padding: .28rem .85rem;
+  letter-spacing: .05em;
+  margin-bottom: 1.5rem;
+}
+
+.cake {
+  font-size: 3.8rem;
+  display: block;
+  margin-bottom: .5rem;
+  cursor: pointer;
+  transition: transform .2s;
+  user-select: none;
+  filter: drop-shadow(0 4px 10px rgba(255,160,200,.3));
+}
+.cake:hover { transform: scale(1.15) rotate(-6deg); }
+.cake:active { transform: scale(.93); }
+
+.age {
+  font-family: 'Pacifico', cursive;
+  font-size: 4rem;
+  color: #f97fa8;
+  line-height: 1;
+  margin-bottom: .15rem;
+  text-shadow: 0 2px 12px rgba(249,127,168,.25);
+}
+.label {
+  font-size: .75rem;
+  font-weight: 700;
+  color: #ddbbd0;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  margin-bottom: 1.4rem;
+}
+
+.name-box {
+  background: linear-gradient(135deg, #fff5fb, #f0f8ff);
+  border-radius: 18px;
+  padding: .9rem 1rem;
+  margin-bottom: 1.4rem;
+  border: 1.5px solid #ffd6ec;
+}
+.greeting { font-size: .85rem; color: #c8a0bc; font-weight: 700; margin-bottom: .15rem; }
+.name { font-family: 'Pacifico', cursive; font-size: 1.8rem; color: #d46090; }
+
+.msg-box {
+  background: #fff8fc;
+  border: 1.5px solid #f5e0ee;
+  border-radius: 20px;
+  padding: 1.2rem 1.3rem;
+  font-size: .88rem;
+  color: #a06080;
+  line-height: 1.85;
+  text-align: left;
+  margin-bottom: 1.5rem;
+}
+
+.footer { font-size: .75rem; color: #ddbbd0; }
+
+.secret-btn {
+  background: linear-gradient(135deg, #f97fa8, #d46090);
+  border: none;
+  color: white;
+  padding: .6rem 1.2rem;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  margin-top: 1rem;
+  transition: all .3s ease;
+  box-shadow: 0 4px 15px rgba(249,127,168,.3);
+  text-transform: uppercase;
+}
+.secret-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(249,127,168,.4);
+}
+.secret-btn:active { transform: translateY(-1px); }
+
+.secret-msg {
+  background: linear-gradient(135deg, #fff5fb, #ffe8f5);
+  border: 2px solid #f97fa8;
+  border-radius: 18px;
+  padding: 1rem 1.2rem;
+  margin-top: 1rem;
+  display: none;
+  animation: slideDown .4s ease;
+  color: #d46090;
+  font-weight: 600;
+  font-size: .9rem;
+  line-height: 1.6;
+}
+.secret-msg.show { display: block; }
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#pop-layer { position:fixed;inset:0;pointer-events:none;z-index:99; }
+.pop-text {
+  position: fixed;
+  font-size: 1.8rem;
+  pointer-events: none;
+  z-index: 100;
+  animation: popfloat 1.2s ease forwards;
+}
+@keyframes popfloat {
+  0% { opacity:1; transform:translateY(0) scale(1); }
+  100% { opacity:0; transform:translateY(-65px) scale(1.5); }
+}
+</style>
+</head>
+<body>
+<div id="pop-layer"></div>
+
+<div class="card">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+
+  <span class="flowers">🌸🌷🌼🌷🌸</span>
+
+  <span class="cake" id="cake" onclick="cakePop(event)">🎂</span>
+  <div class="age">19</div>
+  <div class="label">tahun</div>
+
+  <div class="name-box">
+    <div class="greeting">happy birthday,</div>
+    <div class="name">Kathryn 🩷</div>
+  </div>
+
+  <div class="msg-box">
+    Cieee yang udah 19 tahun aja nihh. Sehat selalu ya kettt, semoga makin bahagia, lancar kuliahnya, cepet ketemu jodoh, pokoknya doa terbaik buat kamu bubb. Makasih yahhh udah jadi temen yang selalu ada, makasih udah jadi support system terbesar di jogjis city ini :CCC
+  </div>
+
+  <button class="secret-btn" onclick="toggleSecret()">🔓 sst ada rahasia negara disini</button>
+
+  <div class="secret-msg" id="secretMsg">
+    i love you so much ket, maaf ya kadonya cuma ini dan TELATTTT bangettt, karena jujur aja aku kelupaan dan ingetnya baru menjelang balik jogjaa jdi beli kadonya pun mepet (delay pula cikk sampenya TT). Tapi semoga kamu suka sama hadiah kecil-kecilan ini yahh, I'm sorry once againnn hwhwh :CCC. Ini pun buatnya seadanya banget karena baru belajar dan nyoba-nyoba hufttt, love you somat intinya. ❤️🩷💜💚💓💗💖💝 #salamdamai
+  </div>
+
+  <div class="footer">with love, epin 🫶</div>
+</div>
+
+<script>
+function cakePop(e) {
+  const emojis = ['🌸','🎉','💖','✨','🌷','🥳','🩷'];
+  const em = emojis[Math.floor(Math.random() * emojis.length)];
+  const el = document.createElement('div');
+  el.className = 'pop-text';
+  el.textContent = em;
+  el.style.left = (e.clientX - 16) + 'px';
+  el.style.top = (e.clientY - 16) + 'px';
+  document.getElementById('pop-layer').appendChild(el);
+  setTimeout(() => el.remove(), 1300);
+  const alts = ['🎂','🌸','🎀','🥳','🌷'];
+  const cake = document.getElementById('cake');
+  cake.textContent = alts[Math.floor(Math.random() * alts.length)];
+  setTimeout(() => cake.textContent = '🎂', 700);
+}
+
+function toggleSecret() {
+  const secretMsg = document.getElementById('secretMsg');
+  const secretBtn = document.querySelector('.secret-btn');
+  
+  if (secretMsg.classList.contains('show')) {
+    secretMsg.classList.remove('show');
+    secretBtn.textContent = '🔓 sst ada rahasia negara disini';
+  } else {
+    secretMsg.classList.add('show');
+    secretBtn.textContent = '🔒 this is the end';
+  }
+}
+</script>
+</body>
+</html>
